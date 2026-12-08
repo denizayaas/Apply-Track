@@ -1,0 +1,423 @@
+.tracker,
+.record-editor {
+  --ink: #20342b;
+  --muted: #4c6156;
+  --line: #d4dcd1;
+  --paper: #fbfcf7;
+  --accent: #1c624a;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--ink);
+}
+.tracker {
+  min-height: 100vh;
+  background: var(--paper);
+}
+.tracker a,
+.record-editor a {
+  color: var(--accent);
+  text-underline-offset: 0.23em;
+}
+.tracker :focus-visible,
+.record-editor :focus-visible {
+  outline: 3px solid #2f785e;
+  outline-offset: 3px;
+}
+.trackbar {
+  padding: 14px max(5%, calc((100% - 1120px) / 2));
+  background: #182e25;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.trackbar strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  letter-spacing: -0.05em;
+}
+.track-mark {
+  background: #dbef8c;
+  color: #1c352a;
+  border-radius: 6px;
+  padding: 0 6px;
+  font-size: 23px;
+}
+.trackbar a,
+.trackbar button {
+  color: #f5f6ee;
+  background: none;
+  border: 0;
+  font-size: 14px;
+  text-decoration: underline;
+}
+.track-main {
+  width: min(1120px, 90%);
+  margin: auto;
+  padding: clamp(35px, 6vw, 76px) 0 40px;
+}
+.tracker .context {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.track-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.tracker h1 {
+  margin: 0;
+  font:
+    500 clamp(2.5rem, 5.4vw, 4.7rem)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+}
+.track-heading p,
+.next-step,
+.company p,
+.track-row time,
+.track-foot {
+  color: var(--muted);
+}
+.track-heading p {
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+.tracker .primary,
+.tracker .secondary,
+.record-editor button {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: #fff;
+  font-weight: 650;
+  min-height: 42px;
+}
+.tracker .primary,
+.record-editor .primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.tracker button:hover,
+.record-editor button:hover {
+  filter: brightness(0.94);
+}
+.track-counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 36px 0;
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+}
+.track-counts div + div {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(10px, 3vw, 40px);
+}
+.track-counts dt {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.track-counts dd {
+  margin: 6px 0 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+}
+.track-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 17px;
+}
+.tracker label,
+.record-editor label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.tracker input,
+.tracker select,
+.record-editor input,
+.record-editor select,
+.record-editor textarea {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #aab9ad;
+  border-radius: 6px;
+  padding: 9px 10px;
+  min-height: 41px;
+  font-size: 1rem;
+  min-width: 0;
+  width: 100%;
+}
+.track-toolbar .search-label {
+  flex: 1;
+  max-width: 370px;
+}
+.export {
+  margin-left: auto;
+}
+.track-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+.table-head,
+.track-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(90px, 0.65fr) minmax(0, 1.2fr) minmax(100px, 0.55fr);
+  gap: 16px;
+  padding: 14px 20px;
+  align-items: center;
+}
+.table-head {
+  background: #eaf0e5;
+  color: #455a4d;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.track-row {
+  border-top: 1px solid var(--line);
+  min-height: 72px;
+}
+.company {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.company .initial {
+  display: grid;
+  width: 36px;
+  height: 38px;
+  flex: none;
+  place-items: center;
+  border-radius: 6px;
+  background: #edf0df;
+  color: #385a39;
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+.company h2,
+.company p,
+.next-step {
+  margin: 0;
+}
+.company h2 button {
+  padding: 3px 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+}
+.company h2 button:hover {
+  text-decoration: underline;
+}
+.company p,
+.next-step,
+.track-row time {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.stage {
+  width: max-content;
+  border-radius: 15px;
+  padding: 4px 9px;
+  color: #465044;
+  background: #eef0e9;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.stage-applied {
+  color: #34558b;
+  background: #e8effb;
+}
+.stage-interview {
+  color: #795018;
+  background: #fbefce;
+}
+.stage-offer {
+  color: #236049;
+  background: #dcefe4;
+}
+.stage-closed {
+  color: #62585d;
+  background: #f1eaee;
+}
+.track-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 15px;
+  font-size: 0.84rem;
+}
+.no-records {
+  text-align: center;
+  padding: 36px 18px;
+}
+.no-records h2 {
+  font:
+    500 1.6rem Georgia,
+    serif;
+}
+.record-editor {
+  width: min(510px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid #a6b4a6;
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 24px;
+}
+.record-editor::backdrop {
+  background: #152b21a8;
+}
+.editor-title,
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.editor-title {
+  justify-content: space-between;
+  margin: 0 0 20px;
+}
+.editor-title h2 {
+  margin: 0;
+  font:
+    500 1.85rem Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.record-editor .plain {
+  font-size: 22px;
+  padding: 0 10px;
+}
+.editor-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.editor-fields .wide {
+  grid-column: 1/-1;
+}
+.editor-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.record-editor .danger-link {
+  margin-right: auto;
+  color: #8e3838;
+  background: none;
+  border: 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 720px) {
+  .table-head {
+    display: none;
+  }
+  .track-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .track-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .track-row .stage {
+    justify-self: end;
+  }
+  .track-row time {
+    font-size: 0.75rem;
+    text-align: right;
+  }
+  .track-counts {
+    margin: 25px 0;
+  }
+  .track-main {
+    width: 92%;
+  }
+  .track-toolbar .search-label {
+    max-width: none;
+    min-width: 52%;
+  }
+  .export {
+    margin-left: 0;
+  }
+  .track-row {
+    padding: 14px;
+  }
+  .company .initial {
+    display: none;
+  }
+  .track-counts dt {
+    font-size: 0.73rem;
+  }
+}
+@media (max-width: 400px) {
+  .editor-fields {
+    grid-template-columns: 1fr;
+  }
+  .tracker .primary,
+  .tracker .secondary {
+    font-size: 0.88rem;
+  }
+  .record-editor {
+    padding: 16px;
+  }
+}
+.account-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sample-link {
+  color: #a6d4ff;
+}
+.reset-prompt {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #27342d;
+  padding: 16px;
+  box-shadow: 0 8px 36px #0004;
+  border: 1px solid #9da99d;
+  border-radius: 8px;
+  max-width: calc(100% - 24px);
+  width: 440px;
+}
+.reset-prompt button {
+  padding: 8px;
+}

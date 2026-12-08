@@ -1,21 +1,16 @@
-export type ApplicationStatus =
-  | "Positive"
-  | "Negative"
-  | "Waiting"
-  | "Interview"
-  | "No Response"
+export const stages = ['Saved', 'Applied', 'Interview', 'Offer', 'Closed'] as const
+export const workTypes = ['Remote', 'Hybrid', 'On-site'] as const
 
-export type WorkType = "Remote" | "Hybrid" | "On-site"
+export type ApplicationStatus = (typeof stages)[number]
+export type WorkType = (typeof workTypes)[number]
 
 export type Application = {
-  id: number
+  id: string
   company: string
   position: string
   location: string
   workType: WorkType
   status: ApplicationStatus
   appliedDate: string
-  responseDays: number | null
-  source: string
   notes: string
 }
